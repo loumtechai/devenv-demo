@@ -1,0 +1,6 @@
+[prerequisites]
+node = ">= 20"
+docker = ">= 24"
+
+[prerequisites.optional]
+xcodegen = ">= 2"

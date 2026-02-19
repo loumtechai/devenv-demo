@@ -1,0 +1,27 @@
+name: DevenvDemo
+options:
+  bundleIdPrefix: com.loumtech
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+
+targets:
+  DevenvDemo:
+    type: application
+    platform: iOS
+    sources:
+      - DevenvDemo
+    info:
+      path: DevenvDemo/Info.plist
+      properties:
+        CFBundleDisplayName: DevenvDemo
+        CFBundleURLTypes:
+          - CFBundleURLSchemes:
+              - devenvdemo
+            CFBundleURLName: com.loumtech.devenvdemo
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.loumtech.devenvdemo
+        SWIFT_VERSION: "5.9"
+        DEVELOPMENT_TEAM: ""

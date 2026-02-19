@@ -1,0 +1,9 @@
+node_modules/
+ios/
+android/
+.git/
+dev-data/
+*.xcodeproj/
+.build/
+DerivedData/
+.DS_Store

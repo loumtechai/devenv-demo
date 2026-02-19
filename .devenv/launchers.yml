@@ -1,0 +1,22 @@
+launchers:
+  ios:
+    type: simulator
+    scheme: devenvdemo
+    urlScheme: devenvdemo
+    description: "Open iOS simulator with DevenvDemo app"
+
+  android:
+    type: emulator
+    package: com.loumtech.devenvdemo
+    activity: .MainActivity
+    description: "Open Android emulator with DevenvDemo app"
+
+  web:
+    type: browser
+    service: web
+    description: "Open web app in default browser"
+
+  qr:
+    type: qrcode
+    service: web
+    description: "Show QR code for web app URL"

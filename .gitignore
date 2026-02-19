@@ -1,0 +1,30 @@
+# devenv
+.devenv/state/
+.devenv/*.pid
+.devenv/*.port
+
+# Development data
+dev-data/
+
+# Environment
+.env
+
+# Node
+node_modules/
+dist/
+
+# iOS
+*.xcodeproj/
+*.xcworkspace/
+.build/
+DerivedData/
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# OS
+.DS_Store
+Thumbs.db

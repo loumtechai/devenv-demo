@@ -1,0 +1,15 @@
+{
+  "name": "devenv-demo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "migrate": "npx knex migrate:latest --knexfile packages/api/knexfile.ts",
+    "migrate:rollback": "npx knex migrate:rollback --knexfile packages/api/knexfile.ts",
+    "dev:api": "npx tsx watch packages/api/src/index.ts",
+    "dev:web": "npx vite --config packages/web/vite.config.ts",
+    "dev:worker": "npx tsx watch packages/worker/src/index.ts"
+  }
+}

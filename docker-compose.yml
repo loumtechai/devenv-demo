@@ -1,0 +1,95 @@
+x-devenv:
+  version: "1"
+  portOffset: 1000
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: devenvdemo
+    volumes:
+      - ./dev-data/postgresql:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    x-devenv:
+      portEnvVar: POSTGRES_PORT
+      healthCheck: pg_isready -U postgres
+      cliHint: "psql -h localhost -p ${POSTGRES_PORT} -U postgres -d devenvdemo"
+      internal: true
+      migrations:
+        - description: "Apply schema migrations"
+          runIn: host
+          command: npx knex migrate:latest --knexfile packages/api/knexfile.ts
+          workingDir: .
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - ./dev-data/redis:/data
+    ports:
+      - "${REDIS_PORT}:6379"
+    x-devenv:
+      portEnvVar: REDIS_PORT
+      healthCheck: redis-cli ping
+      cliHint: "redis-cli -p ${REDIS_PORT}"
+      internal: true
+
+  api:
+    build:
+      context: .
+      dockerfile: packages/api/Dockerfile
+    environment:
+      NODE_ENV: development
+      PORT: 10000
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/devenvdemo
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "${API_PORT}:10000"
+    depends_on:
+      - postgres
+      - redis
+    x-devenv:
+      portEnvVar: API_PORT
+      projectPath: packages/api
+      command: npx tsx watch packages/api/src/index.ts
+      healthCheck: /health
+      developerUrl: /todos
+
+  web:
+    build:
+      context: .
+      dockerfile: packages/web/Dockerfile
+    environment:
+      VITE_API_URL: http://localhost:${API_PORT}
+    ports:
+      - "${WEB_PORT}:3000"
+    depends_on:
+      - api
+    x-devenv:
+      portEnvVar: WEB_PORT
+      projectPath: packages/web
+      command: npx vite --host 0.0.0.0 --port 3000
+      healthCheck: /
+      developerUrl: /
+      qrCode: true
+
+  worker:
+    build:
+      context: .
+      dockerfile: packages/worker/Dockerfile
+    environment:
+      NODE_ENV: development
+      PORT: 10001
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "${WORKER_PORT}:10001"
+    depends_on:
+      - redis
+    x-devenv:
+      portEnvVar: WORKER_PORT
+      projectPath: packages/worker
+      command: npx tsx watch packages/worker/src/index.ts
+      healthCheck: /health
+      internal: true
